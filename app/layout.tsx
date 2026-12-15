@@ -19,18 +19,18 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'SoTI - Société de Technologies & Ingénierie | Guinée',
-  description: 'SoTI (Société de Technologies & Ingénierie) est votre partenaire technologique de confiance à Conakry, Guinée. Spécialiste B2B en Réseaux Informatiques, Fibre Optique, Télécoms, Énergie Solaire, Électricité et Génie Civil.',
-  keywords: 'SoTI, Société de Technologies et Ingénierie, Conakry, Guinée, BTP, Fibre optique, Réseaux informatiques, Télécoms, Énergie solaire, Électricité bâtiment, Vidéosurveillance, Maintenance informatique',
+  title: 'SoTI - Société de Technologies & Ingénierie',
+  description: 'SoTI (Société de Technologies & Ingénierie) est votre partenaire technologique de confiance. Spécialiste B2B en Réseaux Informatiques, Fibre Optique, Télécoms, Énergie Solaire, Électricité, Vidéosurveillance et Génie Civil.',
+  keywords: 'SoTI, Société de Technologies et Ingénierie, Conakry, BTP, Fibre optique, Réseaux informatiques, Télécoms, Énergie solaire, Électricité bâtiment, Vidéosurveillance, Maintenance informatique',
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.soti-guinee.com'),
   alternates: {
     canonical: '/',
   },
   openGraph: {
-    title: 'SoTI - Société de Technologies & Ingénierie | Guinée',
-    description: 'Expertise B2B en infrastructures réseaux, télécoms, solaire, vidéosurveillance et BTP en Guinée. Votre Partenaire Technologique de Confiance.',
+    title: 'SoTI - Société de Technologies & Ingénierie',
+    description: 'Expertise B2B en infrastructures réseaux informatiques, télécoms, solaire, électricité bâtiment, vidéosurveillance et BTP. Votre Partenaire Technologique de Confiance.',
     url: '/',
-    siteName: 'SoTI Guinée',
+    siteName: 'SoTI',
     locale: 'fr_FR',
     type: 'website',
   },

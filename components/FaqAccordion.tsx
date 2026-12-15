@@ -24,15 +24,15 @@ export default function FaqAccordion() {
     },
     {
       question: "Quel est votre délai moyen d'étude et de chiffrage pour un devis ?",
-      answer: "Après soumission de votre formulaire de devis en ligne ou contact direct, un ingénieur d'affaires qualifié vous recontacte sous 24 heures pour affiner votre besoin. Si une visite technique sur site est nécessaire à Conakry, elle est programmée sous 48 heures, et l'offre commerciale finale vous est transmise sous 3 à 5 jours ouvrés.",
+      answer: "Après soumission de votre formulaire de devis en ligne ou contact direct, un ingénieur d'affaires qualifié vous recontacte sous 24 heures pour affiner votre besoin. Si une visite technique sur site est nécessaire, elle est programmée sous 48 heures, et l'offre commerciale finale vous est transmise sous 3 à 5 jours ouvrés.",
     },
     {
       question: "Proposez-vous un support technique après installation ?",
-      answer: "Oui, nous proposons plusieurs niveaux de Contrats de Services et de Maintenance (SLA) adaptés aux exigences B2B. Nos contrats d'astreinte incluent un support téléphonique dédié ainsi qu'une garantie d'intervention sur site sous 2h à 4h à Conakry, 24h/24 et 7j/7, pour assurer la continuité de vos opérations critiques.",
+      answer: "Oui, nous proposons plusieurs niveaux de Contrats de Services et de Maintenance (SLA) adaptés aux exigences B2B. Nos contrats d'astreinte incluent un support téléphonique dédié ainsi qu'une garantie d'intervention sur site dans les meilleurs délais (2h à 4h en zone locale), 24h/24 et 7j/7, pour assurer la continuité de vos opérations critiques.",
     },
     {
-      question: "Intervenez-vous à l'intérieur du pays (hors Conakry) ?",
-      answer: "Tout à fait. Bien que basés à Conakry, nous disposons d'une flotte mobile capable de se projeter sur l'ensemble du territoire guinéen (Boké, Kamsar, Kindia, Labé, Kankan, Siguiri, Nzérékoré) pour réaliser des audits, des installations d'énergie solaire en site isolé ou le suivi de chantiers de génie civil.",
+      question: "Intervenez-vous en dehors de Conakry et à l'international ?",
+      answer: "Tout à fait. Bien que notre siège soit basé à Conakry, nous disposons d'équipes mobiles capables de se projeter partout où nos clients en ont besoin pour réaliser des audits, des déploiements réseaux, des installations d'énergie solaire ou le suivi de chantiers de génie civil.",
     },
   ];
 

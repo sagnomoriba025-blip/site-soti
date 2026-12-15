@@ -15,9 +15,9 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Nos Services d\'Ingénierie B2B | SoTI Guinée',
-  description: 'Découvrez nos domaines d\'expertise en Guinée : Réseaux Informatiques, Fibre Optique, Télécoms, Énergie Solaire, Électricité, Vidéosurveillance, BTP et Vente de Matériels.',
-  keywords: 'services SoTI, cablage reseau, fibre optique Conakry, onduleur solaire Guinee, electricite batiment, videosurveillance IP, BTP Guinee',
+  title: 'Nos Services d\'Ingénierie B2B | SoTI',
+  description: 'Découvrez nos domaines d\'expertise : Réseaux Informatiques, Fibre Optique, Télécoms, Énergie Solaire, Électricité, Vidéosurveillance, BTP et Vente de Matériels.',
+  keywords: 'services SoTI, cablage reseau, fibre optique, onduleur solaire, electricite batiment, videosurveillance IP, BTP',
 };
 
 
@@ -191,7 +191,7 @@ export default function Services() {
             Des services d&apos;ingénierie globale de haute qualité
           </h1>
           <p className="text-lg text-slate-300 mt-4 leading-relaxed">
-            Chez SoTI, nous combinons les compétences technologiques et le génie civil pour proposer une offre clé en main unique en Guinée.
+            Chez SoTI, nous combinons les compétences technologiques et le génie civil pour proposer une offre clé en main d&apos;excellence.
           </p>
         </div>
       </section>
@@ -271,7 +271,7 @@ export default function Services() {
           <div className="max-w-xl space-y-3">
             <h3 className="text-2xl font-extrabold">Vous ne trouvez pas un besoin spécifique ?</h3>
             <p className="text-slate-300 text-sm leading-relaxed">
-              Nos ingénieurs réalisent également des études sur-mesure et de la R&amp;D pour des architectures réseaux ou énergétiques atypiques en Guinée.
+              Nos ingénieurs réalisent également des études sur-mesure et de la R&amp;D pour des architectures réseaux ou énergétiques atypiques.
             </p>
           </div>
           <Link 

@@ -1,13 +1,13 @@
 // app/a-propos/page.tsx
 import React from 'react';
-import { Target, Rocket, Award } from 'lucide-react';
+import { Target, Rocket, Award, User } from 'lucide-react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'À Propos de SoTI | Société de Technologies & Ingénierie Guinée',
-  description: 'Découvrez l\'histoire de SoTI, notre mission d\'ingénierie globale, nos valeurs et l\'équipe de direction technique à Conakry, Guinée.',
-  keywords: 'a propos SoTI, equipe SoTI, direction SoTI, ingénieurs Guinée, BTP solaire Conakry',
+  title: 'À Propos de SoTI | Société de Technologies & Ingénierie',
+  description: 'Découvrez l\'histoire de SoTI, notre mission d\'ingénierie globale, nos valeurs et notre équipe de direction technique basée à Conakry.',
+  keywords: 'a propos SoTI, equipe SoTI, direction SoTI, ingénieurs, BTP solaire',
 };
 
 
@@ -15,22 +15,16 @@ export default function APropos() {
   
   const coreTeam = [
     {
-      name: 'Diallo Ousmane',
       role: 'Directeur Général & Co-fondateur',
       desc: "Ingénieur Télécom chevronné, fort de 15 ans d'expérience dans le déploiement d'infrastructures B2B en Afrique de l'Ouest.",
-      initials: 'DO',
     },
     {
-      name: 'Barry Mamadou',
       role: 'Directeur Technique - Réseaux & Fibre Optique',
       desc: "Expert certifié Cisco CCNA/CCNP, spécialiste en topologies de réseaux WAN et raccordement de fibre optique longue distance.",
-      initials: 'BM',
     },
     {
-      name: 'Camara Facinet',
       role: 'Responsable Énergie Solaire & Génie Civil',
       desc: "Ingénieur diplômé en Énergies Renouvelables et Génie Civil, en charge de la conception thermique et de la conformité chantiers.",
-      initials: 'CF',
     },
   ];
 
@@ -48,7 +42,7 @@ export default function APropos() {
     {
       year: "Aujourd'hui",
       title: 'Partenaire Technologique Majeur',
-      desc: "SoTI accompagne désormais de nombreuses banques, industries et administrations publiques à travers toute la Guinée avec plus de 30 collaborateurs actifs.",
+      desc: "SoTI accompagne désormais de nombreuses banques, industries et administrations publiques avec plus de 30 collaborateurs actifs.",
     },
   ];
 
@@ -65,7 +59,7 @@ export default function APropos() {
         <div className="container relative z-10 mx-auto px-6 text-center max-w-3xl">
           <span className="text-xs font-bold uppercase tracking-widest text-blue-400">Qui sommes-nous ?</span>
           <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight mt-3">
-            Bâtir les infrastructures technologiques de la Guinée
+            Bâtir les infrastructures technologiques de demain
           </h1>
           <p className="text-lg text-slate-300 mt-4 leading-relaxed">
             Découvrez l&apos;histoire de la Société de Technologies &amp; Ingénierie, notre mission, nos valeurs et les visages de notre équipe technique.
@@ -85,7 +79,7 @@ export default function APropos() {
                 </div>
                 <h3 className="text-xl font-bold text-slate-900 dark:text-white">Notre Mission</h3>
                 <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Concevoir, installer et maintenir des infrastructures informatiques, télécoms et solaires robustes pour permettre aux entreprises guinéennes d&apos;opérer avec une efficacité et une disponibilité maximale.
+                  Concevoir, installer et maintenir des infrastructures informatiques, télécoms et solaires robustes pour permettre aux entreprises d&apos;opérer avec une efficacité et une disponibilité maximale.
                 </p>
               </div>
             </div>
@@ -97,7 +91,7 @@ export default function APropos() {
                 </div>
                 <h3 className="text-xl font-bold text-slate-900 dark:text-white">Notre Vision</h3>
                 <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Devenir la référence incontournable de l&apos;ingénierie globale en Guinée et dans la sous-région, en mariant innovation technologique, respect de l&apos;environnement (solaire) et rigueur du génie civil.
+                  Devenir une référence incontournable de l&apos;ingénierie globale, en mariant innovation technologique, respect de l&apos;environnement (solaire) et rigueur du génie civil.
                 </p>
               </div>
             </div>
@@ -164,12 +158,11 @@ export default function APropos() {
                 className="bg-white dark:bg-slate-900 p-8 rounded-xl border border-slate-200/60 dark:border-slate-800 shadow-sm flex flex-col justify-between transition-all duration-200 hover:shadow-md"
               >
                 <div className="space-y-4">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 text-white text-xl font-bold shadow-md">
-                    {member.initials}
+                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-md">
+                    <User className="h-7 w-7" />
                   </div>
                   <div>
-                    <h4 className="text-lg font-bold text-slate-900 dark:text-white">{member.name}</h4>
-                    <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">{member.role}</span>
+                    <h4 className="text-sm font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">{member.role}</h4>
                   </div>
                   <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                     {member.desc}

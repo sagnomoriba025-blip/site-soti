@@ -35,7 +35,7 @@ export default function Hero() {
             </h1>
 
             <p className="text-lg text-slate-300 max-w-xl">
-              <strong className="text-white">SoTI</strong> est votre partenaire technologique de confiance. Nous concevons et déployons des infrastructures de pointe en réseaux, télécoms, énergie solaire et BTP pour propulser votre entreprise.
+              <strong className="text-white">SoTI</strong> est votre partenaire technologique de confiance. Nous concevons et déployons des infrastructures en réseaux informatiques, télécoms, énergie solaire, électricité bâtiment, vidéosurveillance et BTP pour propulser votre entreprise.
             </p>
 
             {/* Values badges */}
@@ -75,7 +75,7 @@ export default function Hero() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img 
                     src="/images/hero-infrastructure.jpg" 
-                    alt="SoTI Guinée - Infrastructures Réseaux et Datacenter" 
+                    alt="SoTI - Infrastructures Réseaux et Datacenter" 
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
                   {/* Subtle dark gradient overlay for text readability */}
@@ -88,7 +88,7 @@ export default function Hero() {
                     <span className="flex h-3 w-3 rounded-full bg-emerald-400 animate-ping" />
                     <div>
                       <p className="text-xs font-bold text-white uppercase tracking-wider">Infrastructures Déployées</p>
-                      <p className="text-[11px] text-slate-300">Conakry & Régions • Haute Disponibilité</p>
+                      <p className="text-[11px] text-slate-300">Déploiement Multi-Sites • Haute Disponibilité</p>
                     </div>
                   </div>
                   <span className="text-[11px] font-mono text-blue-400 bg-blue-950/60 px-2.5 py-1 rounded-full border border-blue-800/50">

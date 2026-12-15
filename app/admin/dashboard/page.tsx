@@ -863,7 +863,7 @@ export default function AdminDashboard() {
               <div className="space-y-1.5 text-center sm:text-left">
                 <h4 className="text-base font-bold">Analyses de Performance SoTI</h4>
                 <p className="text-xs text-slate-350 leading-relaxed max-w-xl">
-                  Ces statistiques vous permettent de suivre l&apos;activité d&apos;ingénierie et d&apos;estimer les ressources réseau et solaires à déployer en Guinée.
+                  Ces statistiques vous permettent de suivre l&apos;activité d&apos;ingénierie et d&apos;estimer les ressources réseau et solaires à déployer.
                 </p>
               </div>
               <div className="flex gap-4 shrink-0">

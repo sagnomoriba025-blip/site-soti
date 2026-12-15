@@ -146,7 +146,7 @@ function DevisFormContent() {
           <div className="bg-slate-900 text-white p-6 border-b border-slate-800 flex items-center justify-between">
             <div>
               <h2 className="text-lg font-bold">Demander un Devis Professionnel</h2>
-              <p className="text-slate-400 text-[10px] mt-0.5">SoTI Guinée - Étude technique sous 48h</p>
+              <p className="text-slate-400 text-[10px] mt-0.5">SoTI - Étude technique sous 48h</p>
             </div>
             <span className="text-xs font-mono text-blue-400 font-bold bg-blue-500/10 border border-blue-500/20 px-2.5 py-0.5 rounded-full">
               Étape {step} sur 3

@@ -114,8 +114,8 @@ export default function Home() {
   // Atouts / Strengths
   const strengths = [
     {
-      title: 'Expertise Locale & Normes Internationales',
-      desc: 'Basés à Conakry, nous maîtrisons parfaitement les contraintes techniques du terrain guinéen tout en respectant les standards internationaux (ISO, TIA/EIA).',
+      title: 'Expertise Terrain & Normes Internationales',
+      desc: 'Basés à Conakry, nous maîtrisons parfaitement les contraintes techniques de terrain tout en respectant les standards internationaux (ISO, TIA/EIA).',
     },
     {
       title: 'Équipe d\'Ingénieurs Qualifiés',
@@ -256,7 +256,7 @@ export default function Home() {
                 Pourquoi faire confiance à <span className="text-blue-400">SoTI</span> pour vos projets complexes ?
               </h2>
               <p className="text-slate-300 leading-relaxed">
-                Parce que la réussite d'un projet industriel ou de télécommunication repose sur des fondations solides et un partenaire réactif, nous nous engageons à offrir le plus haut niveau de service en Guinée.
+                Parce que la réussite d'un projet industriel ou de télécommunication repose sur des fondations solides et un partenaire réactif, nous nous engageons à offrir le plus haut niveau de service.
               </p>
               <div className="pt-2">
                 <Link 
@@ -299,7 +299,7 @@ export default function Home() {
               Ils Nous Font Confiance
             </p>
             <p className="text-sm text-slate-500 mt-2">
-              Nous intervenons auprès des acteurs les plus exigeants de la sous-région.
+              Nous intervenons auprès des acteurs les plus exigeants.
             </p>
             <div className="h-1 w-20 bg-blue-600 mx-auto mt-4" />
           </div>

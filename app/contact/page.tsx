@@ -6,9 +6,9 @@ import FaqAccordion from '@/components/FaqAccordion';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Contactez SoTI | Société de Technologies & Ingénierie Guinée',
-  description: 'Une question technique ? Un projet de câblage, de centrale solaire, de vidéosurveillance ou de BTP à Conakry ? Contactez nos ingénieurs ou posez votre question en ligne.',
-  keywords: 'contact SoTI, téléphone SoTI Guinée, email SoTI, adresse SoTI Conakry, FAQ SoTI, ingénieurs Conakry',
+  title: 'Contactez SoTI | Société de Technologies & Ingénierie',
+  description: 'Une question technique ? Un projet de câblage, de centrale solaire, de vidéosurveillance ou de BTP ? Contactez nos ingénieurs ou posez votre question en ligne.',
+  keywords: 'contact SoTI, téléphone SoTI, email SoTI, adresse SoTI Conakry, FAQ SoTI, ingénieurs SoTI',
 };
 
 export default function Contact() {
@@ -152,7 +152,7 @@ export default function Contact() {
                   Questions Fréquentes (FAQ)
                 </h2>
                 <p className="text-xs text-slate-500 leading-relaxed max-w-sm">
-                  Retrouvez ici les questions les plus fréquentes sur nos processus techniques, nos contrats de maintenance et nos garanties matériels en Guinée.
+                  Retrouvez ici les questions les plus fréquentes sur nos processus techniques, nos contrats de maintenance et nos garanties matériels.
                 </p>
                 
                 <div className="p-4 bg-emerald-500/[0.02] border border-emerald-500/10 rounded-xl space-y-2">

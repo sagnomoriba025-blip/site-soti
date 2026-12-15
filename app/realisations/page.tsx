@@ -6,9 +6,9 @@ import RealisationsClient from '@/components/RealisationsClient';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Nos Réalisations et Études de Cas B2B | SoTI Guinée',
-  description: 'Découvrez nos projets réussis sur le terrain à Conakry et en Guinée. Études de cas détaillées en Réseaux, Fibre Optique, Télécoms et Énergie Solaire (Avant / Après).',
-  keywords: 'projets SoTI, etudes de cas, realisations reseau Guinee, installation solaire Conakry, fibre optique avant apres',
+  title: 'Nos Réalisations et Études de Cas B2B | SoTI',
+  description: 'Découvrez nos projets réussis sur le terrain. Études de cas détaillées en Réseaux, Fibre Optique, Télécoms et Énergie Solaire (Avant / Après).',
+  keywords: 'projets SoTI, etudes de cas, realisations reseau, installation solaire, fibre optique avant apres',
 };
 
 export default function Realisations() {
@@ -28,7 +28,7 @@ export default function Realisations() {
             Nos Réalisations sur le terrain
           </h1>
           <p className="text-xs text-slate-350 mt-4 leading-relaxed">
-            Chez SoTI, nous parlons avec des faits. Découvrez l&apos;état initial (Avant) et les solutions déployées (Après) pour nos clients B2B à Conakry et en Guinée.
+            Chez SoTI, nous parlons avec des faits. Découvrez l&apos;état initial (Avant) et les solutions déployées (Après) pour nos clients B2B.
           </p>
         </div>
       </section>
