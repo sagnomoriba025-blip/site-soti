@@ -109,3 +109,14 @@
 .animate-soti-blink {
   animation: soti-blink 2.2s ease-in-out infinite;
 }
+
+@keyframes soti-flow-dash {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.animate-soti-flow {
+  stroke-dasharray: 6 6;
+  animation: soti-flow-dash 1.4s linear infinite;
+}

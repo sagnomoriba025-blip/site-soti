@@ -1,7 +1,8 @@
 // components/sections/Hero.tsx
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, ShieldCheck, Cpu, Activity } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Cpu } from 'lucide-react';
+import HeroInteractiveEcosystem from './HeroInteractiveEcosystem';
 
 export default function Hero() {
   return (
@@ -65,40 +66,15 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right side : Eye-catching Hero Image & Floating B2B Cards */}
+          {/* Right side : Interactive Decomposed Ecosystem & Floating B2B Cards */}
           <div className="lg:col-span-5 relative flex justify-center">
             <div className="relative w-full max-w-lg lg:max-w-none">
               
-              {/* Main Image Frame with glow effect */}
-              <div className="relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl shadow-blue-500/10 bg-slate-900 group">
-                <div className="relative h-[420px] sm:h-[480px] w-full overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img 
-                    src="/images/hero-infrastructure.jpg" 
-                    alt="SoTI - Infrastructures Réseaux et Datacenter" 
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
-                  />
-                  {/* Subtle dark gradient overlay for text readability */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A2540] via-transparent to-black/20" />
-                </div>
-
-                {/* Bottom Bar Info */}
-                <div className="absolute bottom-0 inset-x-0 p-5 bg-[#0A2540]/85 backdrop-blur-md border-t border-white/10 flex items-center justify-between">
-                  <div className="flex items-center space-x-3">
-                    <span className="flex h-3 w-3 rounded-full bg-emerald-400 animate-ping" />
-                    <div>
-                      <p className="text-xs font-bold text-white uppercase tracking-wider">Infrastructures Déployées</p>
-                      <p className="text-[11px] text-slate-300">Déploiement Multi-Sites • Haute Disponibilité</p>
-                    </div>
-                  </div>
-                  <span className="text-[11px] font-mono text-blue-400 bg-blue-950/60 px-2.5 py-1 rounded-full border border-blue-800/50">
-                    99.9% Uptime
-                  </span>
-                </div>
-              </div>
+              {/* Interactive Decomposed Images Showcase */}
+              <HeroInteractiveEcosystem />
 
               {/* Floating Badge 1: Top Right - Innovation & Fibre */}
-              <div className="absolute -top-4 -right-2 sm:-right-4 bg-slate-900/90 backdrop-blur-md border border-white/15 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center space-x-3 animate-float">
+              <div className="absolute -top-4 -right-2 sm:-right-4 z-30 bg-slate-900/90 backdrop-blur-md border border-white/15 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center space-x-3 animate-float">
                 <div className="h-10 w-10 rounded-xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400">
                   <Cpu className="h-5 w-5 text-blue-400" />
                 </div>
@@ -109,7 +85,7 @@ export default function Hero() {
               </div>
 
               {/* Floating Badge 2: Bottom Left - Security & Certification */}
-              <div className="absolute -bottom-6 -left-2 sm:-left-6 bg-slate-900/90 backdrop-blur-md border border-white/15 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center space-x-3">
+              <div className="absolute -bottom-6 -left-2 sm:-left-6 z-30 bg-slate-900/90 backdrop-blur-md border border-white/15 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center space-x-3">
                 <div className="h-10 w-10 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
                   <ShieldCheck className="h-5 w-5 text-emerald-400" />
                 </div>
