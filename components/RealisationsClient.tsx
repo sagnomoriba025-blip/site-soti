@@ -2,7 +2,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import Image from 'next/image';
 import { Network, PhoneCall, Sun, CheckCircle2 } from 'lucide-react';
 
 interface Project {
@@ -14,8 +13,11 @@ interface Project {
   icon: React.ComponentType<{ className?: string }>;
   before: string;
   after: string;
-  beforeImage: string;
+  beforeImage?: string;
   afterImage: string;
+  beforeLabel?: string;
+  afterLabel?: string;
+  afterObjectPosition?: string;
   results: string[];
 }
 
@@ -67,7 +69,7 @@ export default function RealisationsClient() {
       beforeImage: '/images/realisations/telecom-ipbx-avant.jpg',
       afterImage: '/images/realisations/telecom-ipbx-apres.jpg',
       before: "Vieux commutateur analogique PABX avec lignes cuivres dégradées, combinés fixes limités et factures de télécommunication internes exorbitantes.",
-      after: "Déploiement d'un IPBX logiciel 3CX sécurisé, installation de 85 postes IP Yealink, intégration de softphones sur les smartphones des agents.",
+      after: "Assainissement du cœur de répartition optique/télécom, déploiement d'un IPBX logiciel 3CX sécurisé, installation de 85 postes IP Yealink et intégration de softphones.",
       results: ['Économie de 65% sur les factures mensuelles', 'Travail collaboratif renforcé (visio, chat interne)', 'Serveur vocal interactif pour guider les usagers']
     },
     {
@@ -77,10 +79,12 @@ export default function RealisationsClient() {
       client: 'Clinique de Conakry',
       location: 'Kipe, Conakry',
       icon: Sun,
-      beforeImage: '/images/realisations/solaire-clinique-avant.jpg',
+      beforeImage: '/images/realisations/solaire-clinique-pose.jpg',
+      beforeLabel: 'Pose sur site',
       afterImage: '/images/realisations/solaire-clinique-apres.jpg',
+      afterLabel: 'Après',
       before: "Coupures d'électricité quotidiennes forçant l'usage fréquent de groupes électrogènes bruyants, coûteux et menaçant les blocs opératoires.",
-      after: "Centrale solaire hybride de 15 kWc (24 panneaux monocristallins), 2 onduleurs Victron Energy et parc de stockage Lithium LiFePO4 de 30 kWh.",
+      after: "Pose sur rails aluminium et mise en service d'une centrale solaire hybride de 15 kWc (24 panneaux monocristallins), 2 onduleurs Victron Energy et stockage Lithium LiFePO4 de 30 kWh.",
       results: ["Autonomie électrique garantie 24h/24 pour le bloc opératoire", 'Réduction de 85% de la consommation de gasoil', 'Amortissement calculé sur 3,5 ans']
     },
     {
@@ -90,23 +94,24 @@ export default function RealisationsClient() {
       client: 'Complexe Hôtelier Premium',
       location: 'Boulbinet, Conakry',
       icon: Network,
-      beforeImage: '/images/realisations/videosurveillance-avant.jpg',
       afterImage: '/images/realisations/videosurveillance-apres.jpg',
+      afterLabel: 'Solution déployée',
       before: "Système analogique basse définition obsolète, nombreux angles morts et impossibilité de visionner à distance en cas d'incident.",
-      after: "Réseau de 48 caméras IP Uniview 4K avec analyse vidéo intelligente (détection d'intrusion nocturne), NVR de 64 canaux avec disques redondants.",
+      after: "Réseau de 48 caméras IP Hikvision haute définition avec vision nocturne et détection d'intrusion, reliées à un NVR de 64 canaux avec disques redondants.",
       results: ['Surveillance totale sans angles morts', "Accès sécurisé pour la direction depuis l'étranger", 'Alertes intelligentes instantanées sur smartphone des vigiles']
     },
     {
       id: 6,
-      title: 'Alimentation solaire de secours pour site télécom isolé',
+      title: 'Alimentation solaire et équipements pour site télécom isolé',
       category: 'Solaire',
       client: 'Opérateur Télécom Régional',
       location: 'Coyah / Guinée',
       icon: Sun,
-      beforeImage: '/images/realisations/solaire-telecom-avant.jpg',
       afterImage: '/images/realisations/solaire-telecom-apres.jpg',
+      afterLabel: 'Site relais équipé',
+      afterObjectPosition: 'object-[center_30%]',
       before: "Pylône relais alimenté uniquement par un groupe électrogène tombant régulièrement en panne, coupant le réseau mobile de toute une commune.",
-      after: "Système solaire site isolé (Off-Grid) de 8 kWc avec châssis antivol en acier renforcé et batteries solaires OPzV gel à décharge lente.",
+      after: "Modernisation des coffrets radio extérieurs sur mât et déploiement d'un système solaire site isolé (Off-Grid) de 8 kWc avec châssis antivol et batteries OPzV gel à décharge lente.",
       results: ['Taux de disponibilité du relais mobile passé à 99,9%', 'Visites de maintenance carburant divisées par 12', 'Protection antivol éprouvée sur site']
     }
   ];
@@ -163,35 +168,50 @@ export default function RealisationsClient() {
                   </div>
 
                   {/* Before / After Images */}
-                  <div className="grid grid-cols-1 md:grid-cols-2">
-                    {/* Before Image */}
-                    <div className="relative">
-                      <div className="absolute top-3 left-3 z-10 flex items-center space-x-1.5 bg-red-600/90 backdrop-blur-sm text-white px-3 py-1 rounded-full">
-                        <span className="h-2 w-2 rounded-full bg-white animate-pulse" />
-                        <span className="text-[10px] font-black uppercase tracking-wider">Avant</span>
+                  <div className={`grid grid-cols-1 ${project.beforeImage ? 'md:grid-cols-2' : ''}`}>
+                    {/* Before Image (only when a real before/deployment photo exists) */}
+                    {project.beforeImage && (
+                      <div className="relative">
+                        <div
+                          className={`absolute top-3 left-3 z-10 flex items-center space-x-1.5 backdrop-blur-sm text-white px-3 py-1 rounded-full ${
+                            project.beforeLabel ? 'bg-blue-600/90' : 'bg-red-600/90'
+                          }`}
+                        >
+                          <span className="h-2 w-2 rounded-full bg-white animate-pulse" />
+                          <span className="text-[10px] font-black uppercase tracking-wider">
+                            {project.beforeLabel || 'Avant'}
+                          </span>
+                        </div>
+                        <div className="relative aspect-[4/3] bg-slate-100 dark:bg-slate-800/40 overflow-hidden">
+                          <ProjectImage 
+                            src={project.beforeImage} 
+                            alt={`${project.title} - ${project.beforeLabel || 'État initial (Avant)'}`}
+                            fallbackColor="rgb(239 68 68)"
+                            fallbackLabel={project.beforeLabel || 'AVANT'}
+                          />
+                        </div>
                       </div>
-                      <div className="relative aspect-[4/3] bg-red-50 dark:bg-red-950/20">
-                        <ProjectImage 
-                          src={project.beforeImage} 
-                          alt={`${project.title} - État initial (Avant)`}
-                          fallbackColor="rgb(239 68 68)"
-                          fallbackLabel="AVANT"
-                        />
-                      </div>
-                    </div>
+                    )}
 
                     {/* After Image */}
                     <div className="relative">
                       <div className="absolute top-3 left-3 z-10 flex items-center space-x-1.5 bg-emerald-600/90 backdrop-blur-sm text-white px-3 py-1 rounded-full">
                         <span className="h-2 w-2 rounded-full bg-white" />
-                        <span className="text-[10px] font-black uppercase tracking-wider">Après</span>
+                        <span className="text-[10px] font-black uppercase tracking-wider">
+                          {project.afterLabel || 'Après'}
+                        </span>
                       </div>
-                      <div className="relative aspect-[4/3] bg-emerald-50 dark:bg-emerald-950/20">
+                      <div
+                        className={`relative bg-emerald-50 dark:bg-emerald-950/20 overflow-hidden ${
+                          project.beforeImage ? 'aspect-[4/3]' : 'h-[320px] sm:h-[380px]'
+                        }`}
+                      >
                         <ProjectImage 
                           src={project.afterImage} 
-                          alt={`${project.title} - Solution déployée (Après)`}
+                          alt={`${project.title} - ${project.afterLabel || 'Solution déployée (Après)'}`}
                           fallbackColor="rgb(16 185 129)"
-                          fallbackLabel="APRÈS"
+                          fallbackLabel={project.afterLabel || 'APRÈS'}
+                          objectPosition={project.afterObjectPosition}
                         />
                       </div>
                     </div>
@@ -252,11 +272,12 @@ export default function RealisationsClient() {
 }
 
 /** Composant interne : affichage robuste des images avec fallback */
-function ProjectImage({ src, alt, fallbackColor, fallbackLabel }: { 
+function ProjectImage({ src, alt, fallbackColor, fallbackLabel, objectPosition = 'object-center' }: { 
   src: string; 
   alt: string; 
   fallbackColor: string; 
   fallbackLabel: string;
+  objectPosition?: string;
 }) {
   const [hasError, setHasError] = useState(false);
 
@@ -287,7 +308,7 @@ function ProjectImage({ src, alt, fallbackColor, fallbackLabel }: {
     <img
       src={src}
       alt={alt}
-      className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+      className={`w-full h-full object-cover ${objectPosition} transition-transform duration-300 hover:scale-105`}
       loading="lazy"
       onError={() => setHasError(true)}
     />
