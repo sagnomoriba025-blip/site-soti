@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as zod from 'zod';
-import { supabase } from '@/lib/supabase';
+import { submitLeadWithFallback } from '@/lib/leadSubmission';
 import { Mail, User, Info, MessageSquare, Loader2, CheckCircle2, AlertTriangle } from 'lucide-react';
 
 const contactSchema = zod.object({
@@ -54,28 +54,17 @@ export default function ContactForm() {
     }
 
     try {
-      // 1. Insert into Supabase messages table
-      const { error: dbError } = await supabase.from('messages').insert([
-        {
+      await submitLeadWithFallback({
+        table: 'messages',
+        record: {
           client_name: data.client_name,
           client_email: data.client_email,
           subject: data.subject,
           message: data.message,
         },
-      ]);
-
-      if (dbError) throw dbError;
-
-      // 2. Call the Resend alert API
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        apiEndpoint: '/api/contact',
+        apiPayload: data,
       });
-
-      if (!res.ok) {
-        console.warn('API message notification failed, but DB record was saved.');
-      }
 
       setSubmitSuccess(true);
       reset();

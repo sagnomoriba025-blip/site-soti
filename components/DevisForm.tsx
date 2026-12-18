@@ -6,7 +6,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as zod from 'zod';
-import { supabase } from '@/lib/supabase';
+import { submitLeadWithFallback } from '@/lib/leadSubmission';
 import { ArrowLeft, ArrowRight, CheckCircle2, Loader2, ShieldCheck, Mail, Phone, User } from 'lucide-react';
 import Link from 'next/link';
 
@@ -85,28 +85,21 @@ function DevisFormContent() {
     }
 
     try {
-      const { error: dbError } = await supabase.from('devis').insert([{
-        client_name: data.client_name,
-        client_email: data.client_email,
-        client_phone: data.client_phone,
-        company_name: data.company_name || null,
-        client_type: data.client_type,
-        service_requested: data.service_requested,
-        project_description: data.project_description,
-        budget_estimate: data.budget_estimate || 'Non spécifié',
-      }]);
-
-      if (dbError) throw dbError;
-
-      const res = await fetch('/api/devis', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+      await submitLeadWithFallback({
+        table: 'devis',
+        record: {
+          client_name: data.client_name,
+          client_email: data.client_email,
+          client_phone: data.client_phone,
+          company_name: data.company_name || null,
+          client_type: data.client_type,
+          service_requested: data.service_requested,
+          project_description: data.project_description,
+          budget_estimate: data.budget_estimate || 'Non spécifié',
+        },
+        apiEndpoint: '/api/devis',
+        apiPayload: data,
       });
-
-      if (!res.ok) {
-        console.warn('API devis notification failed, but DB record was saved.');
-      }
 
       setSubmitSuccess(true);
     } catch (err: unknown) {

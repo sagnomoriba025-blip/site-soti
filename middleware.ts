@@ -1,13 +1,13 @@
 // middleware.ts
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
+import { resolveSupabaseConfig } from '@/lib/supabase';
 
 export async function middleware(request: NextRequest) {
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
-  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
+  const { url: supabaseUrl, anonKey: supabaseAnonKey, isConfigured } = resolveSupabaseConfig();
 
-  // If Supabase is not configured yet (e.g. initial setup), allow access and show warnings in console
-  if (!supabaseUrl || !supabaseAnonKey || supabaseUrl.includes('your-project-id')) {
+  // If Supabase is not configured yet (or URL is invalid), allow access and log warning
+  if (!isConfigured) {
     console.warn('Middleware: Supabase is not configured. Access is temporarily allowed to bypass locks during configuration.');
     return NextResponse.next();
   }
